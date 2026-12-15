@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111827"><title>Geometry Dash Tracker</title>
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#0b1020;--panel:#151d32;--panel2:#1d2943;--text:#eef3ff;--muted:#a9b5d0;--accent:#56d6c9;--line:#2c3958;--red:#ff6b78}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#172545,var(--bg) 55%);color:var(--text);font:15px system-ui,Segoe UI,sans-serif}
+header{padding:24px max(18px,calc((100% - 1100px)/2));background:#10182bdc;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px}
+header img{width:54px;height:54px}h1{font-size:22px;margin:0}header p{margin:3px 0 0;color:var(--muted)}
+main{max-width:1100px;margin:22px auto;padding:0 16px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+button,.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:10px;padding:10px 14px;cursor:pointer;font-weight:650;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+button:hover,.btn:hover{border-color:var(--accent)}button.primary{background:var(--accent);color:#08201e;border-color:var(--accent)}button.danger{color:#ff9ba4}button.small{padding:7px 10px;font-size:13px}
+.tab.active{background:var(--accent);color:#08201e;border-color:var(--accent)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px}
+h2{font-size:19px;margin:0 0 14px}h3{margin:0 0 8px;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+label{display:block;color:var(--muted);font-size:13px;margin:0 0 5px}
+input,select,textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:9px;background:#0d1528;color:var(--text);font:inherit}
+textarea{min-height:75px;resize:vertical}.field{margin-bottom:12px}
+.form-actions{display:flex;gap:8px;flex-wrap:wrap}.item{background:#10192d;border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:10px}
+.item-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.muted{color:var(--muted)}.meta{font-size:13px;color:var(--muted);margin:7px 0}
+.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.bar{height:8px;background:#293653;border-radius:20px;overflow:hidden;margin-top:8px}.bar span{display:block;height:100%;background:var(--accent)}
+.pill{display:inline-block;background:#263451;border-radius:20px;padding:3px 9px;font-size:12px;color:#cfe4ff}
+.hidden{display:none!important}.empty{color:var(--muted);padding:16px 0}.stats{display:flex;gap:10px;flex-wrap:wrap}.stat{background:#10192d;border:1px solid var(--line);border-radius:10px;padding:12px 16px;min-width:120px}.stat b{display:block;font-size:22px;color:var(--accent)}
+a{color:var(--accent)}footer{text-align:center;color:var(--muted);padding:24px;font-size:12px}
+@media(max-width:600px){header{padding:16px}main{margin:14px auto}.panel{padding:14px}}
+</style></head>
+<body>
+<header><img src="icon.svg" alt="Ikona Geometry Dash Tracker"><div><h1>Geometry Dash Tracker</h1><p>Twoje levele, progres i osiągnięcia</p></div></header>
+<main>
+<nav class="tabs" id="tabs">
+<button class="tab active" data-tab="progress">Progression</button><button class="tab" data-tab="tuff">Tuff Levels</button><button class="tab" data-tab="completed">Completed Demons</button><button class="tab" data-tab="goals">Cele i wyzwania</button><button class="tab" data-tab="history">Historia</button><button class="tab" data-tab="backup">Backup</button>
+<a class="btn" href="https://aredl.net/" target="_blank" rel="noopener">AREDL ↗</a>
+</nav>
+<section id="progress" class="view">
+<div class="panel"><h2 id="progressTitle">Dodaj level do Progression</h2><form id="progressForm"><input type="hidden" id="progressId">
+<div class="grid"><div class="field"><label>Nazwa levela</label><input id="progressName" required maxlength="100"></div><div class="field"><label>Trudność</label><select id="progressDifficulty"></select></div><div class="field"><label>Procent (%)</label><input id="progressPercent" type="number" min="0" max="100" value="0" required></div><div class="field"><label>Attempts</label><input id="progressAttempts" type="number" min="0" value="0"></div><div class="field"><label>Link do YouTube (opcjonalnie)</label><input id="progressYoutube" type="url" placeholder="https://youtu.be/..."></div></div>
+<div class="field"><label>Notatki</label><textarea id="progressNotes"></textarea></div><div class="form-actions"><button class="primary" type="submit">Zapisz level</button><button type="button" id="progressCancel" class="hidden">Anuluj edycję</button></div></form></div>
+<div class="panel"><h2>Twoja Progression</h2><div class="stats" id="progressStats"></div><div id="progressList"></div></div></section>
+<section id="tuff" class="view hidden"><div class="panel"><h2 id="tuffTitle">Dodaj Tuff Level</h2><form id="tuffForm"><input type="hidden" id="tuffId"><div class="grid"><div class="field"><label>Nazwa</label><input id="tuffName" required></div><div class="field"><label>Trudność</label><select id="tuffDifficulty"></select></div><div class="field"><label>Link do YouTube</label><input id="tuffYoutube" type="url" placeholder="https://youtube.com/watch?v=..."></div></div><div class="field"><label>Notatki</label><textarea id="tuffNotes"></textarea></div><div class="form-actions"><button class="primary">Zapisz level</button><button type="button" id="tuffCancel" class="hidden">Anuluj edycję</button></div></form></div><div class="panel"><h2>Tuff Levels</h2><div id="tuffList"></div></div></section>
+<section id="completed" class="view hidden"><div class="panel"><h2 id="completedTitle">Dodaj ukończonego Demona</h2><form id="completedForm"><input type="hidden" id="completedId"><div class="grid"><div class="field"><label>Nazwa</label><input id="completedName" required></div><div class="field"><label>Trudność</label><select id="completedDifficulty"></select></div><div class="field"><label>Attempts</label><input id="completedAttempts" type="number" min="0" value="0"></div><div class="field"><label>Data ukończenia</label><input id="completedDate" type="date" required></div><div class="field"><label>Link do YouTube</label><input id="completedYoutube" type="url" placeholder="https://youtu.be/..."></div></div><div class="form-actions"><button class="primary">Zapisz ukończenie</button><button type="button" id="completedCancel" class="hidden">Anuluj edycję</button></div></form></div><div class="panel"><h2>Completed Demons</h2><div id="completedList"></div></div></section>
+<section id="goals" class="view hidden"><div class="panel"><h2 id="goalTitle">Dodaj cel / wyzwanie</h2><form id="goalForm"><input type="hidden" id="goalId"><div class="grid"><div class="field"><label>Nazwa celu</label><input id="goalName" required></div><div class="field"><label>Termin (opcjonalnie)</label><input id="goalDue" type="date"></div><div class="field"><label>Postęp (%)</label><input id="goalPercent" type="number" min="0" max="100" value="0"></div></div><div class="field"><label>Opis</label><textarea id="goalNotes"></textarea></div><div class="form-actions"><button class="primary">Zapisz cel</button><button type="button" id="goalCancel" class="hidden">Anuluj edycję</button></div></form></div><div class="panel"><h2>Twoje cele</h2><div id="goalList"></div></div></section>
+<section id="history" class="view hidden"><div class="panel"><h2>Historia ukończeń</h2><p class="muted">Daty ukończenia zapisane w Completed Demons.</p><div id="historyList"></div></div></section>
+<section id="backup" class="view hidden"><div class="panel"><h2>Backup i import danych</h2><p class="muted">Eksportuj kopię swoich danych do pliku JSON. Import zastąpi aktualne dane.</p><div class="form-actions"><button class="primary" id="exportBtn">Pobierz backup JSON</button><label class="btn" for="importFile">Importuj backup JSON</label><input id="importFile" type="file" accept=".json,application/json" class="hidden"></div><p id="backupMessage" class="meta"></p></div></section>
+</main><footer>Dane zapisują się lokalnie w tej przeglądarce. Pamiętaj o regularnym backupie.</footer>
+<script src="app.js"></script>
+</body></html>
